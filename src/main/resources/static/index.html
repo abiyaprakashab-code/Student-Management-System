@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Student Management System</h1>
+    <p>Manage student records easily</p>
+</header>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">Student Portal</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#students">Student Records</a>
+            <a href="#departmentChartSection">Department Chart</a>
+        </nav>
+    </aside>
+
+    <main class="container">
+                <section class="dashboard" id="dashboard">
+
+            <div class="dashboard-card students-card">
+                <div class="card-icon">👨‍🎓</div>
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="dashboard-card courses-card">
+                <div class="card-icon">📚</div>
+                <h3>Total Courses</h3>
+                <p id="totalCourses">0</p>
+            </div>
+
+            <div class="dashboard-card departments-card">
+                <div class="card-icon">🏢</div>
+                <h3>Total Departments</h3>
+                <p id="totalDepartments">0</p>
+            </div>
+
+        </section>
+
+    <section class="form-section">
+        <h2 id="formTitle">Add New Student</h2>
+
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+
+            <div class="form-grid">
+                <input type="text" id="name" placeholder="Student Name" required>
+
+                <input type="email" id="email" placeholder="Email Address" required>
+
+                <input type="text" id="course" placeholder="Course" required>
+
+                <input type="text" id="department" placeholder="Department" required>
+
+                <input type="tel" id="phone" placeholder="Phone Number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <button type="submit" id="submitBtn">Add Student</button>
+            <button type="button" id="cancelBtn" hidden>Cancel Edit</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+        <section class="chart-section" id="departmentChartSection">
+        <h2>Department-wise Student Distribution</h2>
+
+        <div id="departmentChart">
+            <p>Loading chart...</p>
+        </div>
+    </section>
+
+        <section class="table-section" id="students">
+        <h2>Student Records</h2>
+        <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name, email or department..."
+        >
+            <div class="filter-container">
+
+                <select id="departmentFilter">
+                    <option value="">All Departments</option>
+                </select>
+
+                <select id="courseFilter">
+                    <option value="">All Courses</option>
+                </select>
+
+            </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+                <!-- Student records appear here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Student Management System</p>
+        <p>Developed with ❤️ using Java, Spring Boot and MySQL</p>
+    </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
